@@ -34,7 +34,7 @@ A Substreams sink is an application that:
 
 ### Key Components
 
-1. **Endpoint**: gRPC server providing Substreams data (e.g., `mainnet.eth.streamingfast.io:443`)
+1. **Endpoint**: gRPC server providing Substreams data (e.g., `eth.substreams.pinax.network:443`)
 2. **Package (.spkg)**: Compiled Substreams with modules and protobuf schemas
 3. **Module**: The specific output module to stream from
 4. **Cursor**: Opaque string for resuming streams at exact position
@@ -52,7 +52,7 @@ export SUBSTREAMS_API_KEY="your-api-key"
 export SUBSTREAMS_API_TOKEN="your-jwt-token"
 ```
 
-Get your API key from [thegraph.market](https://thegraph.market) or [pinax.network](https://pinax.network).
+Create an API key, or a JWT, at [app.pinax.network/keys](https://app.pinax.network/keys). Existing API keys and JWTs from The Graph Market still work. Use them with the Pinax endpoints listed under [Common Endpoints](#common-endpoints).
 
 ## Quick Start: SQL Sink (Recommended)
 
@@ -178,17 +178,17 @@ productionMode: true       // JavaScript
 
 | Network | Endpoint |
 |---------|----------|
-| Ethereum Mainnet | `mainnet.eth.streamingfast.io:443` |
-| Ethereum Sepolia | `sepolia.eth.streamingfast.io:443` |
-| Polygon | `polygon.streamingfast.io:443` |
-| Arbitrum One | `arb-one.streamingfast.io:443` |
-| Optimism | `optimism.streamingfast.io:443` |
-| Base | `base.streamingfast.io:443` |
-| BSC | `bsc.streamingfast.io:443` |
-| Solana | `mainnet.sol.streamingfast.io:443` |
-| Near | `mainnet.near.streamingfast.io:443` |
+| Ethereum Mainnet | `eth.substreams.pinax.network:443` |
+| Ethereum Sepolia | `sepolia.substreams.pinax.network:443` |
+| Polygon | `polygon.substreams.pinax.network:443` |
+| Arbitrum One | `arbone.substreams.pinax.network:443` |
+| Optimism | `optimism.substreams.pinax.network:443` |
+| Base | `base.substreams.pinax.network:443` |
+| BSC | `bsc.substreams.pinax.network:443` |
+| Avalanche | `avalanche.substreams.pinax.network:443` |
+| Solana | `solana.substreams.pinax.network:443` |
 
-Full list: [thegraph.market/supported-networks](https://thegraph.market/supported-networks)
+Full list: [Pinax Substreams docs](https://app.pinax.network/docs/substreams/SKILL.md)
 
 ## Block Range Syntax
 
