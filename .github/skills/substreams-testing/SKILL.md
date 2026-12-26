@@ -274,13 +274,13 @@ FireCore CLI (`firecore`) provides blockchain data access for testing. Use it to
 
 ```bash
 # Fetch a single block as JSON (useful for creating test fixtures)
-firecore tools firehose-client mainnet -o json -- 17000000 +1
+firecore tools firehose-client eth.firehose.pinax.network:443 -o json -- 17000000 +1
 
 # Fetch a range of blocks
-firecore tools firehose-client mainnet -o json -- 17000000 +100
+firecore tools firehose-client eth.firehose.pinax.network:443 -o json -- 17000000 +100
 
 # Get the current head block
-firecore tools firehose-client mainnet -o text -- -1
+firecore tools firehose-client eth.firehose.pinax.network:443 -o text -- -1
 ```
 
 > **Note:** There is no `firehose` Rust crate for loading blocks. Use `substreams_ethereum::pb::eth::v2::Block` with `prost::Message::decode()` for protobuf fixtures, or construct test blocks manually.

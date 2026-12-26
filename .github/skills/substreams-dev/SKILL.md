@@ -56,8 +56,8 @@ my-substreams/
 Running `substreams run` against hosted endpoints requires authentication:
 
 ```bash
-substreams auth  # Interactive authentication
-# Or set SUBSTREAMS_API_TOKEN environment variable
+export SUBSTREAMS_API_KEY="your-api-key"  # Create one at https://app.pinax.network/keys
+# Or set SUBSTREAMS_API_TOKEN to a JWT
 ```
 
 ## Common Workflows

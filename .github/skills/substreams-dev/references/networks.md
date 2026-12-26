@@ -155,21 +155,20 @@ modules:
 
 ## Running Substreams
 
-Specify the network when running using its network alias (the `-e` flag accepts both network aliases and full endpoint URLs):
+Pass the endpoint with `-e`:
 
 ```bash
 # Ethereum Mainnet
-substreams run -e mainnet substreams.yaml module_name
+substreams run -e eth.substreams.pinax.network:443 substreams.yaml module_name
 
 # Polygon
-substreams run -e matic substreams.yaml module_name
+substreams run -e polygon.substreams.pinax.network:443 substreams.yaml module_name
 
 # Solana
-substreams run -e solana substreams.yaml module_name
-
-# Or use explicit endpoint URLs
-substreams run -e mainnet.eth.streamingfast.io:443 substreams.yaml module_name
+substreams run -e solana.substreams.pinax.network:443 substreams.yaml module_name
 ```
+
+`-e` also accepts a network ID such as `mainnet`, but the CLI then takes the endpoint from the networks registry, which may be another provider's. Endpoints are listed in the [Pinax Substreams docs](https://app.pinax.network/docs/substreams/SKILL.md). Pinax does not serve every network above.
 
 ## Network Configuration
 
@@ -180,7 +179,7 @@ All networks require authentication:
 # Recommended: API key
 export SUBSTREAMS_API_KEY="your-api-key"
 
-# Alternative: JWT token (legacy)
+# Alternative: JWT
 export SUBSTREAMS_API_TOKEN="your-api-token"
 ```
 
@@ -204,9 +203,10 @@ export SUBSTREAMS_API_TOKEN="your-api-token"
 
 ## Getting Access
 
-1. Sign up at [thegraph.market](https://thegraph.market)
-2. Create API key
-3. Configure authentication
-4. Start building!
+1. Create an API key at [app.pinax.network/keys](https://app.pinax.network/keys)
+2. Set it as `SUBSTREAMS_API_KEY`
+3. Run against a Pinax endpoint
 
-For enterprise needs or additional networks, contact [StreamingFast support](mailto:support@streamingfast.io).
+Existing API keys and JWTs from The Graph Market still work.
+
+For enterprise needs or additional networks, contact [Pinax support](mailto:support@pinax.network).

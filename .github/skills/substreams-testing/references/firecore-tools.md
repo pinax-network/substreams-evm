@@ -19,13 +19,13 @@ The `firecore` CLI is the main tool for interacting with Firehose. Install it fr
 
 ```bash
 # Configure authentication (required for hosted endpoints)
-substreams auth
+export FIREHOSE_API_KEY="your-api-key"  # Create one at https://app.pinax.network/keys
 
 # Verify firecore is available
 firecore --version
 
 # Test connection by fetching the latest block
-firecore tools firehose-client mainnet -o text -- -1
+firecore tools firehose-client eth.firehose.pinax.network:443 -o text -- -1
 ```
 
 ### Fetching Test Data
@@ -38,7 +38,7 @@ Use `firecore tools firehose-client` to fetch blocks for test fixtures:
 
 set -e
 
-NETWORK="mainnet"  # Network ID or endpoint
+NETWORK="eth.firehose.pinax.network:443"  # Firehose endpoint
 START_BLOCK=17000000
 BLOCK_COUNT=100
 OUTPUT_DIR="test_data/firehose"
